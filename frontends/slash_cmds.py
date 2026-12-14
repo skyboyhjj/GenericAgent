@@ -330,7 +330,7 @@ def list_launchable_services() -> list[dict]:
     Sources (hub.pyw EXCLUDES = goal_mode.py / chatapp_common.py / tuiapp.py):
       • reflect/*.py   (not '_'-prefixed, not excluded)
           → cmd = [python, agentmain.py, --reflect, reflect/<f>]
-      • frontends/*app*.py (not excluded)
+      • frontends/*app*.py + tui_v*.py (not excluded)
           → 'stapp' → `python -m streamlit run … --server.headless=true`
             others   → `python frontends/<f>`
 
@@ -353,7 +353,7 @@ def list_launchable_services() -> list[dict]:
     fe = _ROOT / "frontends"
     if fe.is_dir():
         for p in sorted(fe.glob("*.py")):
-            if "app" not in p.name or p.name in _HUB_EXCLUDES:
+            if not ("app" in p.name or p.name.startswith("tui_v")) or p.name in _HUB_EXCLUDES:
                 continue
             rel = "frontends/" + p.name
             if "stapp" in p.name:

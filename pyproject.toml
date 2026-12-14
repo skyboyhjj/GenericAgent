@@ -38,6 +38,13 @@ all-frontends = [
     "wecom-aibot-sdk>=1.0",
     "dingtalk-stream>=0.20",
 ]
+# conductor service: frontends/conductor.py (also used by Desktop and /conductor).
+conductor = [
+    "fastapi>=0.100",
+    "pydantic>=2.0",
+    "uvicorn>=0.20",
+    "websockets>=11.0",
+]
 
 [build-system]
 requires = ["setuptools>=68.0"]

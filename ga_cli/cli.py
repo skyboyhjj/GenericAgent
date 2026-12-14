@@ -61,14 +61,19 @@ COMMANDS = {
         "cmd": ["python", "{PROJECT_DIR}/hub.pyw"],
     },
     "tui": {
-        "help": "启动终端 TUI (tuiapp)",
-        "desc": "启动终端图形界面（Textual），适合纯终端环境或 SSH",
+        "help": "启动终端 TUI (tuiapp，legacy)",
+        "desc": "早期 Textual 版本，仅保留兼容；新用户请用 tui3",
         "cmd": ["python", "{FRONTENDS}/tuiapp.py"],
     },
     "tui2": {
-        "help": "启动终端 TUI v2 (tuiapp_v2)",
-        "desc": "启动增强版终端图形界面（Textual v2），更多功能更好的体验",
+        "help": "启动终端 TUI v2 (tuiapp_v2，上一代)",
+        "desc": "上一代 Textual 版本，仍在维护；新用户优先 tui3",
         "cmd": ["python", "{FRONTENDS}/tuiapp_v2.py"],
+    },
+    "tui3": {
+        "help": "启动终端 TUI v3 (tui_v3，推荐)",
+        "desc": "README 推荐的终端入口：prompt_toolkit + rich，块式滚屏、resize 重排、跨终端一致配色",
+        "cmd": ["python", "{FRONTENDS}/tui_v3.py"],
     },
     "cli": {
         "help": "启动 CLI 对话 (agentmain)",
@@ -154,11 +159,10 @@ def main():
         epilog=textwrap.dedent("""\
             示例:
               ga gui               启动桌面 GUI
-              ga web               启动 Web 增强版
-              ga web --native      启动 Web 基础版(桌面壳)
-              ga tui               启动终端 TUI (v1)
-              ga tui2              启动终端 TUI (v2 增强版)
-              ga pet               启动桌面宠物 v2
+              ga tui3              启动终端 TUI v3（推荐）
+              ga tui2              启动终端 TUI v2（上一代）
+              ga tui               启动终端 TUI v1（legacy）
+              ga hub               启动 Hub 管理器
               ga launch            启动 webview 桌面壳
               ga list              列出所有命令
         """),
